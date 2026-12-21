@@ -1,0 +1,64 @@
+{
+  "name": "MOSS-Image DMD ReDiverse",
+  "method": "ReDiverse (ReDiverse-FT adapter)",
+  "paper": "arXiv:2611.18550",
+  "student": {
+    "repo": "OpenMOSS-Team/MOSS-Image-SFT",
+    "revision": "f972bd4b4b9e3852133cc5da954d87bc32cd8fb9",
+    "lora": {
+      "repo": "lodestones/MOSS-Image-SFT-8-steps-dmd",
+      "revision": "f95df83b5e90ae91ea412434b3f9b7f1c8c6314f",
+      "file": "lora_latest.safetensors",
+      "strength": 0.7,
+      "applied": "unmerged, fp32 forward hooks: y = W x + strength * (alpha / rank) * up(down(x))",
+      "strength_source": "the strength the repository's README recommends for lora_latest.safetensors"
+    }
+  },
+  "teacher": {
+    "repo": "OpenMOSS-Team/MOSS-Image-SFT",
+    "revision": "f972bd4b4b9e3852133cc5da954d87bc32cd8fb9",
+    "sampling": "50 steps, CFG 3"
+  },
+  "resolution": [
+    1024,
+    1024
+  ],
+  "student_steps": 8,
+  "student_guidance": "CFG 1 (no guidance)",
+  "collapsed_block": {
+    "index": 40,
+    "module": "layers.40",
+    "of": "42 transformer layers"
+  },
+  "teacher_forward_tau": 7,
+  "teacher_forward_tau_rule": "the teacher forward (1-indexed; forward k takes sigma[k-1] to sigma[k] of the teacher's 50-step schedule) whose output sigma is nearest the student's sigma after its first step",
+  "active_steps": [
+    1
+  ],
+  "ft": {
+    "file": "moss-image-dmd-rediverse.safetensors",
+    "rank": 32,
+    "alpha": 32,
+    "dtype": "float32",
+    "blocks": "0–40 (layers)",
+    "modules": 246,
+    "parameters": 72548352,
+    "strength": 1.0,
+    "strength_note": "load at scale 1",
+    "active_steps": [
+      1
+    ],
+    "cli": "--ft-scale (1 = released)"
+  },
+  "training": {
+    "target": "MOSS-Image-SFT block-40 image activations at teacher forward 7 (50 steps, CFG 3) from the same noise and caption",
+    "student_input": "student step 1 (sigma 1) from the same noise",
+    "captions": "100 DiffusionDB captions x 16 noises",
+    "steps": 200,
+    "samples_per_step": 32,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "loss": "MSE"
+  }
+}

@@ -1,0 +1,7 @@
+Z-Image-Turbo ReDiverse (ReDiverse, arXiv:2611.18550). Copyright The ReDiverse Authors. Licensed under the Apache License, Version 2.0.
+
+It is used with, and contains no weights of, the following Apache-2.0 works:
+- Tongyi-MAI/Z-Image-Turbo (revision f332072aa78be7aecdf3ee76d5c247082da564a6): the base model
+- Tongyi-MAI/Z-Image (revision 04cc4abb7c5069926f75c9bfde9ef43d49423021): the teacher
+
+Z-Image-Turbo ReDiverse is a LoRA adapter trained by regressing the student's activations onto the teacher's. It is not an official product of, and is not endorsed by, the authors of these works.

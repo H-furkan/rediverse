@@ -1,0 +1,7 @@
+MOSS-Image DMD ReDiverse (ReDiverse, arXiv:2611.18550). Copyright The ReDiverse Authors. Licensed under the Apache License, Version 2.0.
+
+It is used with, and contains no weights of, the following Apache-2.0 works:
+- OpenMOSS-Team/MOSS-Image-SFT (revision f972bd4b4b9e3852133cc5da954d87bc32cd8fb9): the base model
+- lodestones/MOSS-Image-SFT-8-steps-dmd (revision f95df83b5e90ae91ea412434b3f9b7f1c8c6314f): the distilled student LoRA
+
+MOSS-Image DMD ReDiverse is a LoRA adapter trained by regressing the student's activations onto the teacher's. It is not an official product of, and is not endorsed by, the authors of these works.

@@ -1,0 +1,69 @@
+{
+  "name": "Z-Image-Turbo ReDiverse",
+  "method": "ReDiverse (ReDiverse-FT adapter + ReDiverse-TF steering)",
+  "paper": "arXiv:2611.18550",
+  "student": {
+    "repo": "Tongyi-MAI/Z-Image-Turbo",
+    "revision": "f332072aa78be7aecdf3ee76d5c247082da564a6"
+  },
+  "teacher": {
+    "repo": "Tongyi-MAI/Z-Image",
+    "revision": "04cc4abb7c5069926f75c9bfde9ef43d49423021",
+    "sampling": "50 steps, CFG 4",
+    "note": "the SFT sibling of Z-Image-Turbo, not the model Z-Image-Turbo was distilled from"
+  },
+  "resolution": [
+    1024,
+    1024
+  ],
+  "student_steps": 9,
+  "student_guidance": "no guidance (distilled)",
+  "collapsed_block": {
+    "index": 26,
+    "module": "layers.26",
+    "of": "30 transformer layers"
+  },
+  "teacher_forward_tau": 10,
+  "teacher_forward_tau_rule": "the teacher forward (1-indexed; forward k takes sigma[k-1] to sigma[k] of the teacher's 50-step schedule) whose output sigma is nearest the student's sigma after its first step",
+  "active_steps": [
+    1
+  ],
+  "ft": {
+    "file": "z-image-turbo-rediverse.safetensors",
+    "rank": 32,
+    "alpha": 32,
+    "dtype": "float32",
+    "blocks": "0–26 (layers)",
+    "modules": 216,
+    "parameters": 76529664,
+    "strength": 0.5,
+    "strength_note": "lora_B already multiplied by the released strength 0.5; load at scale 1",
+    "active_steps": [
+      1
+    ],
+    "cli": "--ft-scale (1 = released)"
+  },
+  "training": {
+    "target": "Z-Image block-26 image activations at teacher forward 10 (50 steps, CFG 4) from the same noise and caption",
+    "student_input": "student step 1 (sigma 1) from the same noise",
+    "captions": "100 DiffusionDB captions x 16 noises",
+    "steps": 200,
+    "samples_per_step": 32,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "loss": "MSE"
+  },
+  "tf": {
+    "block": 26,
+    "teacher_forward_tau": 10,
+    "rollouts": 25,
+    "rollout_guidance": 0.0,
+    "directions": 8,
+    "alpha_range": 2.0,
+    "active_steps": [
+      1
+    ],
+    "cli": "--band (released 2), --no-tf"
+  }
+}

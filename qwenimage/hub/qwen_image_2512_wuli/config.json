@@ -1,0 +1,63 @@
+{
+  "name": "Qwen-Image-2512 Wuli Turbo ReDiverse",
+  "method": "ReDiverse (ReDiverse-FT adapter)",
+  "paper": "arXiv:2611.18550",
+  "student": {
+    "repo": "Qwen/Qwen-Image-2512",
+    "revision": "25468b98e3276ca6700de15c6628e51b7de54a26",
+    "lora": {
+      "repo": "Wuli-art/Qwen-Image-2512-Turbo-LoRA",
+      "revision": "5f56f05d8c57093e1f2d27826bc9a6c8b16869f7",
+      "file": "Wuli-Qwen-Image-2512-Turbo-LoRA-4steps-V3.0-bf16.safetensors",
+      "strength": 1.0,
+      "applied": "unmerged peft adapter via diffusers QwenImagePipeline.load_lora_into_transformer (file dtype)"
+    }
+  },
+  "teacher": {
+    "repo": "Qwen/Qwen-Image-2512",
+    "revision": "25468b98e3276ca6700de15c6628e51b7de54a26",
+    "sampling": "50 steps, true CFG 4 with the model card's negative prompt"
+  },
+  "resolution": [
+    1024,
+    1024
+  ],
+  "student_steps": 4,
+  "student_guidance": "CFG 1 (no guidance)",
+  "collapsed_block": {
+    "index": 58,
+    "module": "transformer_blocks.58",
+    "of": "60 transformer blocks"
+  },
+  "teacher_forward_tau": 10,
+  "teacher_forward_tau_rule": "the teacher forward (1-indexed; forward k takes sigma[k-1] to sigma[k] of the teacher's 50-step schedule) whose output sigma is nearest the student's sigma after its first step",
+  "active_steps": [
+    1
+  ],
+  "ft": {
+    "file": "qwen-image-2512-wuli-rediverse.safetensors",
+    "rank": 32,
+    "alpha": 32,
+    "dtype": "float32",
+    "blocks": "0–58 (transformer_blocks)",
+    "modules": 708,
+    "parameters": 208797696,
+    "strength": 1.0,
+    "strength_note": "load at scale 1",
+    "active_steps": [
+      1
+    ],
+    "cli": "--ft-scale (1 = released)"
+  },
+  "training": {
+    "target": "Qwen-Image-2512 block-58 image activations at teacher forward 10 (50 steps, true CFG 4 with the model card's negative prompt) from the same noise and caption",
+    "student_input": "student step 1 (sigma 1) from the same noise",
+    "captions": "100 DiffusionDB captions x 16 noises",
+    "steps": 200,
+    "samples_per_step": 32,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "loss": "MSE"
+  }
+}

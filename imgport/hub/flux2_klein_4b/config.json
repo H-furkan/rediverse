@@ -1,0 +1,42 @@
+{
+  "name": "FLUX.2 [klein] 4B ReDiverse",
+  "method": "ReDiverse (ReDiverse-TF steering)",
+  "paper": "arXiv:2611.18550",
+  "student": {
+    "repo": "black-forest-labs/FLUX.2-klein-4B",
+    "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294"
+  },
+  "teacher": {
+    "repo": "black-forest-labs/FLUX.2-klein-base-4B",
+    "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+    "sampling": "50 steps, CFG 4"
+  },
+  "resolution": [
+    1024,
+    1024
+  ],
+  "student_steps": 4,
+  "student_guidance": "no guidance (distilled)",
+  "collapsed_block": {
+    "index": 23,
+    "module": "single_transformer_blocks.18",
+    "of": "25 blocks: 5 double-stream + 20 single-stream"
+  },
+  "teacher_forward_tau": 10,
+  "teacher_forward_tau_rule": "the teacher forward (1-indexed; forward k takes sigma[k-1] to sigma[k] of the teacher's 50-step schedule) whose output sigma is nearest the student's sigma after its first step",
+  "active_steps": [
+    1
+  ],
+  "tf": {
+    "block": 23,
+    "teacher_forward_tau": 10,
+    "rollouts": 25,
+    "rollout_guidance": 0.0,
+    "directions": 8,
+    "alpha_range": 2.0,
+    "active_steps": [
+      1
+    ],
+    "cli": "--band (released 2; 0 disables)"
+  }
+}

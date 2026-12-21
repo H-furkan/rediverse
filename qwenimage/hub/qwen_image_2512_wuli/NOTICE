@@ -1,0 +1,7 @@
+Qwen-Image-2512 Wuli Turbo ReDiverse (ReDiverse, arXiv:2611.18550). Copyright The ReDiverse Authors. Licensed under the Apache License, Version 2.0.
+
+It is used with, and contains no weights of, the following Apache-2.0 works:
+- Qwen/Qwen-Image-2512 (revision 25468b98e3276ca6700de15c6628e51b7de54a26): the base model
+- Wuli-art/Qwen-Image-2512-Turbo-LoRA (revision 5f56f05d8c57093e1f2d27826bc9a6c8b16869f7): the distilled student LoRA
+
+Qwen-Image-2512 Wuli Turbo ReDiverse is a LoRA adapter trained by regressing the student's activations onto the teacher's. It is not an official product of, and is not endorsed by, the authors of these works.

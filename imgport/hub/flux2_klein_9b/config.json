@@ -1,0 +1,68 @@
+{
+  "name": "FLUX.2 [klein] 9B ReDiverse",
+  "method": "ReDiverse (ReDiverse-FT adapter + ReDiverse-TF steering)",
+  "paper": "arXiv:2611.18550",
+  "student": {
+    "repo": "black-forest-labs/FLUX.2-klein-9B",
+    "revision": "1498bcb8aaebb230bae82c34b02ecc4087beebac"
+  },
+  "teacher": {
+    "repo": "black-forest-labs/FLUX.2-klein-base-9B",
+    "revision": "8e4154e4c94c6eb08644d0761d404e1c28d325c2",
+    "sampling": "50 steps, CFG 4"
+  },
+  "resolution": [
+    1024,
+    1024
+  ],
+  "student_steps": 4,
+  "student_guidance": "no guidance (distilled)",
+  "collapsed_block": {
+    "index": 28,
+    "module": "single_transformer_blocks.20",
+    "of": "32 blocks: 8 double-stream + 24 single-stream"
+  },
+  "teacher_forward_tau": 10,
+  "teacher_forward_tau_rule": "the teacher forward (1-indexed; forward k takes sigma[k-1] to sigma[k] of the teacher's 50-step schedule) whose output sigma is nearest the student's sigma after its first step",
+  "active_steps": [
+    1
+  ],
+  "ft": {
+    "file": "flux2-klein-9b-rediverse.safetensors",
+    "rank": 32,
+    "alpha": 32,
+    "dtype": "float32",
+    "blocks": "0–28 (transformer_blocks 0–7, single_transformer_blocks 0–20)",
+    "modules": 138,
+    "parameters": 81133568,
+    "strength": 1.0,
+    "strength_note": "load at scale 1",
+    "active_steps": [
+      1
+    ],
+    "cli": "--ft-scale (1 = released)"
+  },
+  "training": {
+    "target": "FLUX.2 [klein] Base 9B block-28 image activations at teacher forward 10 (50 steps, CFG 4) from the same noise and caption",
+    "student_input": "student step 1 (sigma 1) from the same noise",
+    "captions": "100 DiffusionDB captions x 16 noises",
+    "steps": 200,
+    "samples_per_step": 32,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "loss": "MSE"
+  },
+  "tf": {
+    "block": 28,
+    "teacher_forward_tau": 10,
+    "rollouts": 25,
+    "rollout_guidance": 0.0,
+    "directions": 8,
+    "alpha_range": 2.0,
+    "active_steps": [
+      1
+    ],
+    "cli": "--band (released 2), --no-tf"
+  }
+}

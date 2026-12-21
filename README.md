@@ -54,6 +54,11 @@ supported by the user study.
 
 ## 📰 Updates
 
+- **[12/2026]** 🎉 ReDiverse is accepted to **ICLR 2027**.
+- **[12/2026]** 🤗 ReDiverse for 12 more distilled students, one [Hugging Face](https://huggingface.co/ReDiverse) repository
+  each with its own generation script. Images: FLUX.2 [klein] 4B and 9B, Z-Image-Turbo, MOSS-Image DMD, Qwen-Image-2512
+  Lightning and Wuli Turbo. Videos: Self-Forcing, DMAD, Krea Realtime 14B, CausVid-14B, HunyuanVideo-1.5 (lightx2v) and
+  FastFrames-L. See the [Model zoo](#-model-zoo).
 - **[11/2026]** 🤗 [Krea 2 ReDiverse](https://huggingface.co/ReDiverse/Krea-2-ReDiverse): ReDiverse for Krea 2 Turbo (8 steps),
   with Krea 2 Raw as the teacher. With the adapter and the steering it reaches the teacher's DINO diversity on GenEval
   (100 prompts × 16 seeds: 50.8 → 66.0, teacher 65.2). Code in [`krea2/`](krea2/README.md).
@@ -159,6 +164,25 @@ Derivative of Krea 2 under the Krea 2 Community License (its repository holds th
 an example workflow, are at 🤗 [kabachuha/ReDiverse-MiniMax-H3-Comfy](https://huggingface.co/kabachuha/ReDiverse-MiniMax-H3-Comfy)
 and 🤗 [kabachuha/ReDiverse-Pika-H3-Flex-Comfy](https://huggingface.co/kabachuha/ReDiverse-Pika-H3-Flex-Comfy).
 
+**December 2026 releases.** One Hugging Face repository per student, with its model card, results, license files and a
+generation script; the code is in the linked folders. ReDiverse-TF needs no weights; the ReDiverse-FT adapters act in the
+first sampling step only.
+
+| Student | Steps | 🤗 Repository | Code | Adapter | License |
+|---|---|---|---|---:|---|
+| [FLUX.2 [klein] 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) | 4 | [FLUX.2-klein-4B-ReDiverse](https://huggingface.co/ReDiverse/FLUX.2-klein-4B-ReDiverse) | [`imgport/`](imgport/README.md) | TF only | Apache-2.0 |
+| [FLUX.2 [klein] 9B](https://huggingface.co/black-forest-labs/FLUX.2-klein-9B) | 4 | [FLUX.2-klein-9B-ReDiverse](https://huggingface.co/ReDiverse/FLUX.2-klein-9B-ReDiverse) | [`imgport/`](imgport/README.md) | 325 MB | FLUX Non-Commercial License v2.1 (gated) |
+| [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) | 9 | [Z-Image-Turbo-ReDiverse](https://huggingface.co/ReDiverse/Z-Image-Turbo-ReDiverse) | [`imgport/`](imgport/README.md) | 306 MB | Apache-2.0 |
+| [MOSS-Image DMD](https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd) | 8 | [MOSS-Image-DMD-ReDiverse](https://huggingface.co/ReDiverse/MOSS-Image-DMD-ReDiverse) | [`imgw/`](imgw/README.md) | 290 MB | Apache-2.0 |
+| [Qwen-Image-2512 Lightning](https://huggingface.co/lightx2v/Qwen-Image-2512-Lightning) | 8 | [Qwen-Image-2512-Lightning-ReDiverse](https://huggingface.co/ReDiverse/Qwen-Image-2512-Lightning-ReDiverse) | [`qwenimage/`](qwenimage/README.md) | 821 MB | Apache-2.0 |
+| [Qwen-Image-2512 Wuli Turbo](https://huggingface.co/Wuli-art/Qwen-Image-2512-Turbo-LoRA) | 4 | [Qwen-Image-2512-Wuli-ReDiverse](https://huggingface.co/ReDiverse/Qwen-Image-2512-Wuli-ReDiverse) | [`qwenimage/`](qwenimage/README.md) | 835 MB | Apache-2.0 |
+| [Self-Forcing 1.3B](https://huggingface.co/gdhe17/Self-Forcing) | 4 per chunk | [Self-Forcing-1.3B-ReDiverse](https://huggingface.co/ReDiverse/Self-Forcing-1.3B-ReDiverse) | [`wan2x/`](wan2x/README.md) | 163 MB | Apache-2.0 |
+| [DMAD Wan2.1 1.3B](https://huggingface.co/ZhengmingYu/DMAD) | 4 | [DMAD-Wan2.1-1.3B-ReDiverse](https://huggingface.co/ReDiverse/DMAD-Wan2.1-1.3B-ReDiverse) | [`wan2x/`](wan2x/README.md) | 163 MB | Apache-2.0 |
+| [Krea Realtime 14B](https://huggingface.co/krea/krea-realtime-video) | 6 per block | [Krea-Realtime-14B-ReDiverse](https://huggingface.co/ReDiverse/Krea-Realtime-14B-ReDiverse) | [`wan2x/`](wan2x/README.md) | 583 MB | Apache-2.0 |
+| [CausVid-14B](https://huggingface.co/lightx2v/Wan2.1-T2V-14B-CausVid) | 9 per chunk | [CausVid-14B-ReDiverse](https://huggingface.co/ReDiverse/CausVid-14B-ReDiverse) | [`wan2x/`](wan2x/README.md) | 552 MB | CC BY-NC-SA 4.0 |
+| [HunyuanVideo-1.5 lightx2v](https://huggingface.co/lightx2v/Hy1.5-Distill-Models) | 4 | [HunyuanVideo-1.5-lightx2v-ReDiverse](https://huggingface.co/ReDiverse/HunyuanVideo-1.5-lightx2v-ReDiverse) | [`hunyuan/`](hunyuan/README.md) | 412 MB | Tencent Hunyuan Community License (gated; not in the EU, the UK or South Korea) |
+| [FastFrames-L](https://huggingface.co/apple/FastFrames-L) | 4, then 2 per frame | [FastFrames-L-ReDiverse](https://huggingface.co/ReDiverse/FastFrames-L-ReDiverse) | [`fastframes/`](fastframes/README.md) | 506 MB | Apple Machine Learning Research Model License, research only (gated) |
+
 ## ⚙️ Setup
 
 ```bash
@@ -236,7 +260,10 @@ stages and variables of every driver. The image and video metrics and the table 
 
 The code is released under the [Apache License 2.0](LICENSE). The adapters follow the licenses of their base models:
 SDXL CC BY-NC-SA 4.0 with the Open RAIL++-M use restrictions, SD3 the Stability AI Community License, Wan 2.1 Apache-2.0;
-the MiniMax-H3 and Pika H3 Flex adapters, the MiniMax H3 Community License. Each adapter's
+the MiniMax-H3 and Pika H3 Flex adapters, the MiniMax H3 Community License. Of the December 2026 adapters, FLUX.2 [klein]
+9B follows the FLUX Non-Commercial License v2.1, HunyuanVideo-1.5 the Tencent Hunyuan Community License (not licensed in
+the EU, the UK or South Korea), FastFrames-L the Apple Machine Learning Research Model License (research only) and
+CausVid-14B CC BY-NC-SA 4.0; the others are Apache-2.0. Each adapter's
 [Hugging Face repository](https://huggingface.co/ReDiverse) holds its license and NOTICE files.
 
 ## 🙏 Acknowledgements
@@ -257,10 +284,11 @@ as the CFG-distilled teacher. Prompts come from [GenEval](https://github.com/djg
 ## 📚 Citation
 
 ```bibtex
-@misc{horoz2026rediverse,
-  title  = {Restoring Diversity in Distilled Image and Video Generators by Probing Activations},
-  author = {Horoz, Furkan and Kara, Ozgur and Oktay, Kaan and Akan, Adil Kaan and Kara, Atakan and Bhattad, Anand and Rehg, James Matthew},
-  year   = {2026},
-  url    = {https://rediverse-distillation.github.io/rediverse-distillation/}
+@inproceedings{horoz2026rediverse,
+  title     = {Restoring Diversity in Distilled Image and Video Generators by Probing Activations},
+  author    = {Horoz, Furkan and Kara, Ozgur and Oktay, Kaan and Akan, Adil Kaan and Kara, Atakan and Bhattad, Anand and Rehg, James Matthew},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://rediverse-distillation.github.io/rediverse-distillation/}
 }
 ```
