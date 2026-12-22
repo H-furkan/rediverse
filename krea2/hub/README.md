@@ -147,11 +147,12 @@ revenue threshold. Anyone deploying it must implement content filters as require
 ## Citation
 
 ```bibtex
-@article{horoz2026rediverse,
-  title   = {Restoring Diversity in Distilled Image and Video Generators by Probing Activations},
-  author  = {Horoz, Furkan and Kara, Ozgur and Oktay, Kaan and Akan, Adil Kaan and Kara, Atakan
-             and Bhattad, Anand and Rehg, James Matthew},
-  journal = {arXiv preprint arXiv:2611.18550},
-  year    = {2026}
+@inproceedings{horoz2026rediverse,
+  title     = {Restoring Diversity in Distilled Image and Video Generators by Probing Activations},
+  author    = {Horoz, Furkan and Kara, Ozgur and Oktay, Kaan and Akan, Adil Kaan and Kara, Atakan
+               and Bhattad, Anand and Rehg, James Matthew},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://rediverse-distillation.github.io/rediverse-distillation/}
 }
 ```
