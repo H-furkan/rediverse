@@ -55,6 +55,9 @@ supported by the user study.
 ## 📰 Updates
 
 - **[12/2026]** 🎉 ReDiverse is accepted to **ICLR 2027**.
+- **[12/2026]** 🤗 [Kandinsky 6.0 FastGen-PDD ReDiverse](https://huggingface.co/ReDiverse/Kandinsky-6.0-FastGen-PDD-ReDiverse):
+  ReDiverse for the 8-step parallel-decoding student of Kandinsky 6.0 Pro (video with sound). Code in
+  [`kandinsky6/`](kandinsky6/README.md).
 - **[12/2026]** 🤗 ReDiverse for 12 more distilled students, one [Hugging Face](https://huggingface.co/ReDiverse) repository
   each with its own generation script. Images: FLUX.2 [klein] 4B and 9B, Z-Image-Turbo, MOSS-Image DMD, Qwen-Image-2512
   Lightning and Wuli Turbo. Videos: Self-Forcing, DMAD, Krea Realtime 14B, CausVid-14B, HunyuanVideo-1.5 (lightx2v) and
@@ -181,6 +184,7 @@ first sampling step only.
 | [Krea Realtime 14B](https://huggingface.co/krea/krea-realtime-video) | 6 per block | [Krea-Realtime-14B-ReDiverse](https://huggingface.co/ReDiverse/Krea-Realtime-14B-ReDiverse) | [`wan2x/`](wan2x/README.md) | 583 MB | Apache-2.0 |
 | [CausVid-14B](https://huggingface.co/lightx2v/Wan2.1-T2V-14B-CausVid) | 9 per chunk | [CausVid-14B-ReDiverse](https://huggingface.co/ReDiverse/CausVid-14B-ReDiverse) | [`wan2x/`](wan2x/README.md) | 552 MB | CC BY-NC-SA 4.0 |
 | [HunyuanVideo-1.5 lightx2v](https://huggingface.co/lightx2v/Hy1.5-Distill-Models) | 4 | [HunyuanVideo-1.5-lightx2v-ReDiverse](https://huggingface.co/ReDiverse/HunyuanVideo-1.5-lightx2v-ReDiverse) | [`hunyuan/`](hunyuan/README.md) | 412 MB | Tencent Hunyuan Community License (gated; not in the EU, the UK or South Korea) |
+| [Kandinsky 6.0 FastGen-PDD](https://huggingface.co/kandinskylab/Kandinsky-6.0-FastGen-PDD) | 8 | [Kandinsky-6.0-FastGen-PDD-ReDiverse](https://huggingface.co/ReDiverse/Kandinsky-6.0-FastGen-PDD-ReDiverse) | [`kandinsky6/`](kandinsky6/README.md) | 764 MB | MIT |
 | [FastFrames-L](https://huggingface.co/apple/FastFrames-L) | 4, then 2 per frame | [FastFrames-L-ReDiverse](https://huggingface.co/ReDiverse/FastFrames-L-ReDiverse) | [`fastframes/`](fastframes/README.md) | 506 MB | Apple Machine Learning Research Model License, research only (gated) |
 
 ## ⚙️ Setup
@@ -263,7 +267,7 @@ SDXL CC BY-NC-SA 4.0 with the Open RAIL++-M use restrictions, SD3 the Stability 
 the MiniMax-H3 and Pika H3 Flex adapters, the MiniMax H3 Community License. Of the December 2026 adapters, FLUX.2 [klein]
 9B follows the FLUX Non-Commercial License v2.1, HunyuanVideo-1.5 the Tencent Hunyuan Community License (not licensed in
 the EU, the UK or South Korea), FastFrames-L the Apple Machine Learning Research Model License (research only) and
-CausVid-14B CC BY-NC-SA 4.0; the others are Apache-2.0. Each adapter's
+CausVid-14B CC BY-NC-SA 4.0; Kandinsky 6.0 FastGen-PDD follows the MIT License; the others are Apache-2.0. Each adapter's
 [Hugging Face repository](https://huggingface.co/ReDiverse) holds its license and NOTICE files.
 
 ## 🙏 Acknowledgements

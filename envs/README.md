@@ -15,6 +15,7 @@ the documented batch sizes.
 | `vbench` | 3.10 | 2.7.1+cu126  | `requirements-vbench.txt` |
 | `vipe`   | 3.10 | 2.7.1+cu126  | `vipe.md` + `constraints-vipe.txt` |
 | `krea2`  | 3.12 | 2.9.1+cu128  | `requirements-krea2.txt` (direct dependencies; installed with resolution) |
+| `kandinsky6` | 3.12 | 2.10.0+cu128 | `requirements-kandinsky6.txt` (FastGen's direct dependencies; installed with resolution) |
 
 ```bash
 python3.12 -m venv venvs/train && venvs/train/bin/pip install --no-deps -r envs/requirements-train.txt
@@ -24,6 +25,7 @@ python3.12 -m venv venvs/tpips && venvs/tpips/bin/pip install --no-deps -r envs/
 python3.10 -m venv venvs/vbench && venvs/vbench/bin/pip install --no-deps -r envs/requirements-vbench.txt
 # vipe: see envs/vipe.md
 python3.12 -m venv venvs/krea2 && venvs/krea2/bin/pip install -r envs/requirements-krea2.txt
+python3.12 -m venv venvs/kandinsky6 && venvs/kandinsky6/bin/pip install -r envs/requirements-kandinsky6.txt
 ```
 
 Each file lists the complete package set of its reference environment, so it is installed with
@@ -50,6 +52,7 @@ resolver would reject. The CUDA 12.6 files fetch torch from
 | ViCLIP scores, VBench subject / background consistency | `vbench` |
 | Camera trajectories (ViPE) | `vipe` |
 | Krea 2: every stage (`krea2.*`: probe, directions, target bank, training, generation, sweep, conversion) | `krea2` |
+| Kandinsky 6.0 FastGen-PDD: every stage (`kandinsky6.*`) | `kandinsky6` |
 | `prompts/download_train_captions.py` | any (standard library only) |
 
 ## System dependencies
@@ -127,3 +130,13 @@ Backbone-specific environment details, by package.
 - One transformer is 25.6 GB in bf16; generation, directions and the target bank need one GPU per worker, training about
   45 GB per rank (two ranks: ~2.2 h on RTX PRO 6000) and 80 GB of host RAM per rank for the target bank.
 - After the first download of the models, `HF_HUB_OFFLINE=1` works.
+
+### Kandinsky 6.0 FastGen-PDD
+
+- Every `kandinsky6` stage runs in `kandinsky6`. `kandinsky6/setup_fastgen.sh` needs `git` and network access; it clones
+  NVlabs/FastGen at commit `21ac80c` into `third_party/FastGen-k6` and adds one configuration file. This is another commit than the
+  one the SDXL training uses. `FASTGEN_K6_DIR` points to a clone elsewhere; FastGen is imported from there and not installed. Both
+  kandinskylab repositories are gated with automatic approval: agree on their pages and run `hf auth login`.
+- Student and teacher repositories take 160 GB. After the first download, `HF_HUB_OFFLINE=1` works.
+- Generation (peak 67 GiB) and the target bank (64 GiB) need one 80 GB GPU per worker, training 96 GB per rank (peak 77 GiB).
+  Loading the student takes up to 80 GB of host RAM.
