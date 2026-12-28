@@ -58,6 +58,9 @@ supported by the user study.
 - **[12/2026]** 🤗 [Kandinsky 6.0 FastGen-PDD ReDiverse](https://huggingface.co/ReDiverse/Kandinsky-6.0-FastGen-PDD-ReDiverse):
   ReDiverse for the 8-step parallel-decoding student of Kandinsky 6.0 Pro (video with sound). Code in
   [`kandinsky6/`](kandinsky6/README.md).
+- **[12/2026]** 🤗 [MiniMax-H3 PDD ReDiverse](https://huggingface.co/ReDiverse/MiniMax-H3-PDD-ReDiverse): ReDiverse for the
+  8-step parallel-decoding student of MiniMax-H3. The page is gated: accept the license there first. Code in
+  [`h3pdd/`](h3pdd/README.md).
 - **[12/2026]** 🤗 ReDiverse for 12 more distilled students, one [Hugging Face](https://huggingface.co/ReDiverse) repository
   each with its own generation script. Images: FLUX.2 [klein] 4B and 9B, Z-Image-Turbo, MOSS-Image DMD, Qwen-Image-2512
   Lightning and Wuli Turbo. Videos: Self-Forcing, DMAD, Krea Realtime 14B, CausVid-14B, HunyuanVideo-1.5 (lightx2v) and
