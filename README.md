@@ -156,9 +156,9 @@ generators below download them on first use. ReDiverse-TF needs no weights. Each
 | Pika H3 Flex | [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex) (6-step) | 🤗 [`rediverse_ft.safetensors`](https://huggingface.co/ReDiverse/ReDiverse-Pika-H3-Flex/tree/main) | 612 MB | MiniMax H3 Community License |
 | Krea 2 | [Krea 2 Turbo](https://huggingface.co/krea/Krea-2-Turbo) (8-step) | 🤗 [`krea-2-rediverse.safetensors`](https://huggingface.co/ReDiverse/Krea-2-ReDiverse/tree/main) | 414 MB | Krea 2 Community License |
 
-The MiniMax-H3 and Pika H3 Flex adapters are released for research purposes. Their use is governed by the MiniMax H3
-Community License, whose Applicable Territory excludes the EU, the UK, the Republic of Korea and the USA; check that the
-license allows your use before downloading or running MiniMax-H3, Pika H3 Flex or the adapters. The Pika H3 Flex adapter
+The MiniMax-H3 (Turbo and PDD) and Pika H3 Flex adapters are released for research purposes. Their use is governed by the
+MiniMax H3 Community License, whose Applicable Territory excludes the EU, the UK, the Republic of Korea and the USA; check
+that the license allows your use before downloading or running MiniMax-H3, Pika H3 Flex or the adapters. The Pika H3 Flex adapter
 runs with the `generate_pika.py` script in its Hugging Face repository, not with the generators here. Krea 2 ReDiverse is a
 Derivative of Krea 2 under the Krea 2 Community License (its repository holds the license and NOTICE); it runs with
 `python -m krea2.generate` here or with the standalone `generate_krea2.py` in its Hugging Face repository.
@@ -186,6 +186,7 @@ first sampling step only.
 | [HunyuanVideo-1.5 lightx2v](https://huggingface.co/lightx2v/Hy1.5-Distill-Models) | 4 | [HunyuanVideo-1.5-lightx2v-ReDiverse](https://huggingface.co/ReDiverse/HunyuanVideo-1.5-lightx2v-ReDiverse) | [`hunyuan/`](hunyuan/README.md) | 412 MB | Tencent Hunyuan Community License (gated; not in the EU, the UK or South Korea) |
 | [Kandinsky 6.0 FastGen-PDD](https://huggingface.co/kandinskylab/Kandinsky-6.0-FastGen-PDD) | 8 | [Kandinsky-6.0-FastGen-PDD-ReDiverse](https://huggingface.co/ReDiverse/Kandinsky-6.0-FastGen-PDD-ReDiverse) | [`kandinsky6/`](kandinsky6/README.md) | 764 MB | MIT |
 | [FastFrames-L](https://huggingface.co/apple/FastFrames-L) | 4, then 2 per frame | [FastFrames-L-ReDiverse](https://huggingface.co/ReDiverse/FastFrames-L-ReDiverse) | [`fastframes/`](fastframes/README.md) | 506 MB | Apple Machine Learning Research Model License, research only (gated) |
+| [MiniMax-H3 PDD](https://huggingface.co/alibaba-pai/MiniMax-H3-Acc-LoRAs) | 8 | [MiniMax-H3-PDD-ReDiverse](https://huggingface.co/ReDiverse/MiniMax-H3-PDD-ReDiverse) | [`h3pdd/`](h3pdd/README.md) | 612 MB | MiniMax H3 Community License (gated; not in the EU, the UK, South Korea or the USA) |
 
 ## ⚙️ Setup
 
@@ -267,7 +268,8 @@ SDXL CC BY-NC-SA 4.0 with the Open RAIL++-M use restrictions, SD3 the Stability 
 the MiniMax-H3 and Pika H3 Flex adapters, the MiniMax H3 Community License. Of the December 2026 adapters, FLUX.2 [klein]
 9B follows the FLUX Non-Commercial License v2.1, HunyuanVideo-1.5 the Tencent Hunyuan Community License (not licensed in
 the EU, the UK or South Korea), FastFrames-L the Apple Machine Learning Research Model License (research only) and
-CausVid-14B CC BY-NC-SA 4.0; Kandinsky 6.0 FastGen-PDD follows the MIT License; the others are Apache-2.0. Each adapter's
+CausVid-14B CC BY-NC-SA 4.0; Kandinsky 6.0 FastGen-PDD follows the MIT License and MiniMax-H3 PDD the MiniMax H3 Community
+License (not licensed in the EU, the UK, South Korea or the USA); the others are Apache-2.0. Each adapter's
 [Hugging Face repository](https://huggingface.co/ReDiverse) holds its license and NOTICE files.
 
 ## 🙏 Acknowledgements
